@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Название заведения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF0EE; --ink:#12302B; --muted:#4F6A64; --accent:#1F7A68; --line:#C5D4CF; --disc:#D3E3DD;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1D1A; --ink:#E6F0EC; --muted:#9DB5AE; --accent:#5CC4AC; --line:#274039; --disc:#16302A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1D1A; --ink:#E6F0EC; --muted:#9DB5AE; --accent:#5CC4AC; --line:#274039; --disc:#16302A;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px; line-height:1.5; overflow-x:hidden;
+}
+.page{
+  position:relative; min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column; justify-content:space-between;
+  max-width:720px; margin:0 auto; padding:clamp(24px,6vw,56px);
+}
+.disc{
+  position:absolute; z-index:0; right:-18vmin; top:6vmin;
+  width:min(80vmin,520px); aspect-ratio:1; border-radius:50%; background:var(--disc);
+}
+.hero{position:relative; z-index:1; margin-top:clamp(40px,14vh,140px)}
+.hero p{margin:0 0 14px; color:var(--muted)}
+h1{
+  margin:0; font-family:"Unbounded","Arial Black",Impact,sans-serif; font-weight:700;
+  font-size:clamp(38px,11vw,84px); line-height:1.02; letter-spacing:-.02em; overflow-wrap:anywhere;
+}
+.info{position:relative; z-index:1; margin-top:48px; border-top:2px solid var(--ink); padding-top:24px}
+.contacts{list-style:none; margin:0 0 28px; padding:0}
+.contacts li{border-bottom:1px solid var(--line)}
+.contacts a{
+  display:flex; justify-content:space-between; gap:16px; padding:14px 0;
+  color:var(--ink); text-decoration:none; font-weight:600;
+}
+.contacts a span{color:var(--muted); font-weight:400}
+.contacts a:hover b,.contacts a:focus-visible b{color:var(--accent)}
+.contacts a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.hours h2{margin:0 0 8px; font-family:"Unbounded",sans-serif; font-weight:500; font-size:17px}
+.hours dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 24px}
+.hours dt{color:var(--muted)}
+.hours dd{margin:0; font-weight:600}
+.contacts a b{text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:5px}
+.btn{
+  display:inline-block; margin-top:28px; padding:14px 32px; border:0; border-radius:999px; cursor:pointer;
+  background:var(--ink); color:var(--bg); font:600 17px/1 "Manrope",system-ui,sans-serif;
+}
+.btn:hover{background:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+dialog{
+  width:min(100%,560px); max-width:100%; max-height:92dvh; margin:auto auto 0; padding:0; border:0;
+  border-radius:20px 20px 0 0; background:var(--bg); color:var(--ink); overflow-y:auto;
+}
+@media (min-width:600px){dialog{margin:auto; border-radius:20px}}
+dialog::backdrop{background:rgba(8,20,17,.6)}
+.menu-head{
+  position:sticky; top:0; display:flex; justify-content:space-between; align-items:center;
+  padding:20px 24px; background:var(--bg); border-bottom:2px solid var(--ink);
+}
+.menu-head h2{margin:0; font-family:"Unbounded",sans-serif; font-size:24px}
+.close{border:1px solid var(--line); background:none; color:var(--ink); border-radius:999px; padding:8px 16px; font:600 15px "Manrope",sans-serif; cursor:pointer}
+.close:focus-visible{outline:2px solid var(--accent)}
+.menu-body{padding:8px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.menu-body h3{margin:24px 0 4px; font-family:"Unbounded",sans-serif; font-weight:500; font-size:16px; color:var(--accent)}
+.menu-body ul{list-style:none; margin:0; padding:0}
+.menu-body li{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line)}
+.menu-body li b{white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="disc" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p>Добро пожаловать</p>
+    <h1>Название заведения</h1>
+    <button type="button" class="btn" id="open-menu">Открыть меню</button>
+  </header>
+
+  <footer class="info">
+    <ul class="contacts">
+      <li><a href="tel:+998900000000"><span>Телефон</span><b>+998 90 000 00 00</b></a></li>
+      <li><a href="https://t.me/your_name" target="_blank" rel="noopener"><span>Telegram</span><b>@your_name</b></a></li>
+      <li><a href="https://instagram.com/your_name" target="_blank" rel="noopener"><span>Instagram</span><b>@your_name</b></a></li>
+    </ul>
+    <section class="hours">
+      <h2>График работы</h2>
+      <dl>
+        <dt>Пн–Пт</dt><dd>09:00–22:00</dd>
+        <dt>Сб–Вс</dt><dd>10:00–23:00</dd>
+      </dl>
+    </section>
+  </footer>
+</main>
+
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="menu-head">
+    <h2 id="menu-title">Меню</h2>
+    <button type="button" class="close" id="close-menu">Закрыть</button>
+  </div>
+  <div class="menu-body">
+    <h3>Закуски</h3>
+    <ul>
+      <li><span>Блюдо 1</span><b>25 000 сум</b></li>
+      <li><span>Блюдо 2</span><b>30 000 сум</b></li>
+    </ul>
+    <h3>Горячее</h3>
+    <ul>
+      <li><span>Блюдо 3</span><b>55 000 сум</b></li>
+      <li><span>Блюдо 4</span><b>65 000 сум</b></li>
+    </ul>
+    <h3>Десерты</h3>
+    <ul>
+      <li><span>Десерт 1</span><b>28 000 сум</b></li>
+      <li><span>Десерт 2</span><b>32 000 сум</b></li>
+    </ul>
+    <h3>Напитки</h3>
+    <ul>
+      <li><span>Напиток 1</span><b>15 000 сум</b></li>
+      <li><span>Напиток 2</span><b>20 000 сум</b></li>
+    </ul>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('menu');
+  document.getElementById('open-menu').addEventListener('click',function(){d.showModal();});
+  document.getElementById('close-menu').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d){d.close();}});
+})();
+</script>
+</body>
+</html>
